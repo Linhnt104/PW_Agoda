@@ -8,8 +8,7 @@ export default class ActivitiesPage{
     private searchBtn = "//button//span[text()='SEARCH']";
     
     constructor(page: Page){
-        this.page = page;    
-        
+        this.page = page;     
     }
 
     private get activitiesSearchPage(): Locator {
