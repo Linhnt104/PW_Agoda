@@ -8,14 +8,13 @@ export class DatePickerSelector {
 
   // Date options
   private departureOption(departureDate: string) {
-    return this.page.locator("//div//span[@data-selenium-date='${departureDate}']");
+    return this.page.locator(`//div//span[@data-selenium-date='${departureDate}']`);
   }
 
   private returnOption(returnDate: string) {
-    return this.page.locator("//div//span[@data-selenium-date='${returnDate}']");
+    return this.page.locator(`//div//span[@data-selenium-date='${returnDate}']`);
   }
 
-  // flightDepartureDisplay(): Locator { ... }
 
   async selectDateRange(departureDate: string, returnDate: string) {
     await this.departureOption(departureDate).click();

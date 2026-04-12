@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 
 export enum TripType {
   ONE_WAY = 'one-way',
@@ -6,16 +6,20 @@ export enum TripType {
 }
 
 export class TripTypeSelector {
-  constructor(private page: Page) {}
+  readonly page: Page;
+  private triptypeDropdown: Locator;
+  constructor(page: Page) {
+    this.page = page;
+    this.triptypeDropdown = page.locator("//button[@label='Round-trip']");
 
-  private triptypeDropdown = "//button[@label='Round-trip']";
+  }
 
   triptypeOption(type: TripType) {
-    return this.page.locator("//div[@data-component='${type}']");
+    return this.page.locator(`//div[@data-component='${type}']`);
   }
 
   async select(type: TripType) {
-    await this.page.click(this.triptypeDropdown);
+    await this.triptypeDropdown.click();
     await this.triptypeOption(type).click();
   }
 }

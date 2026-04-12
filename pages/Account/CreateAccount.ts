@@ -1,19 +1,26 @@
-import { test, Page, expect } from '@playwright/test';
+import { test, Page, expect, Locator } from '@playwright/test';
 import { LoginForm } from '../../types/Login.types';
 
 export default class CreateAccount {
     readonly page: Page;
-
+    private signInBtn: Locator;
+    private signInWithGgBtn: Locator;
+    private inputEmail: Locator;
+    private inputPassword: Locator
+    private nextBtn: Locator;
+    private continueBtn: Locator;
+    private selectAnotherAcc: Locator;
     constructor(page: Page) {
         this.page = page;
+        this.signInBtn = page.locator("//span[text()='Sign in']");
+        this.signInWithGgBtn = page.locator("//p[text()='Sign in with Google']");
+        this.inputEmail = page.locator("//input[@type='email']");
+        this.inputPassword = page.locator("//input[@type='password']");
+        this.nextBtn = page.locator("//span[text()='Next']");
+        this.continueBtn = page.locator("//span[text()='Continue']");
+        this.selectAnotherAcc = page.locator("//div[text()='Use another account']");
     }
-    private signInBtn = "//span[text()='Sign in']";
-    private signInWithGgBtn = "//p[text()='Sign in with Google']";
-    private inputEmail = "//input[@type='email']";
-    private inputPassword = "//input[@type='password']";
-    private nextBtn = "//span[text()='Next']";
-    private continueBtn = "//span[text()='Continue']";
-    private selectAnotherAcc = "//div[text()='Use another account']";
+    
     private get userMenu(){
         return this.page.locator("//div[@data-element-name='user-menu']");
     }
@@ -22,7 +29,7 @@ export default class CreateAccount {
         await this.page.goto('https://www.agoda.com/?site_id=1922896&tag=7adbeb35-4108-414c-9559-32893b4cdfe5&gad_source=1&gad_campaignid=21035032449&gbraid=0AAAAAD-GdVlvy1Dvez-2EVZzvsM1C1eiz&device=c&network=g&adid=695824184347&rand=15409189975746209735&aud=kwd-2230651387&gclid=Cj0KCQjwp7jOBhDGARIsABe7C4fuwsWb_hPM8NPH99P5LvWdWSZejENaOoVx2Kw9ZL7uccycRWkVRtYaAj8fEALw_wcB&checkIn=2025-05-22&checkOut=2025-05-23&adults=2&rooms=1&pslc=1&ds=hYDTdHWmjnTP%2Bhif');
 
         // Chọn đăng nhập bằng Google
-        await this.page.click(this.signInBtn);
+        await this.signInBtn.click();
         const frameLocatorElement = this.page.frameLocator("//iframe[@title='Universal login']");
         // Giả sử Google login mở popup
         const [popup] = await Promise.all([
@@ -34,10 +41,10 @@ export default class CreateAccount {
         await popup.waitForLoadState('networkidle');
         
         // Thao tác trên popup thay vì this.page
-        await popup.fill(this.inputEmail, userInfo.email);
-        await popup.click(this.nextBtn);
-        await popup.fill(this.inputPassword, userInfo.password);
-        await popup.click(this.nextBtn);
+        await popup.locator("input[type='email']").fill(userInfo.email);
+        await popup.locator("//span[text()='Next']").click();
+        await popup.locator("input[type='password']").fill(userInfo.password);
+        await popup.locator("//span[text()='Next']").click();
         
         // Chờ popup đóng và quay về trang chính
         await popup.waitForEvent('close');
