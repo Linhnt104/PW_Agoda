@@ -49,7 +49,7 @@ export class Searchtraveltips {
   }
 
   async searchTravelTips(keyword: string) {
-    await this.page.fill(this.searchInput, keyword);
+    await this.searchInput.fill(keyword);
     
     // Đoạn code xử lý kết quả search (đang viết dở ở cuối ảnh)
     for (let j = 0; j < 3; j++) {

@@ -1,15 +1,20 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect, Page, Locator } from '@playwright/test';
 
 export class TodayDeals {
-  constructor(private page: Page) {}
+  readonly page: Page;
+  private todayDealsLink : Locator;
+  constructor(page: Page) {
+    this.page = page;
+    this.todayDealsLink = page.locator("//a[text()=\"Today's deals\"]");
+  }
 
-  private todayDealsLink = "//a[text()=\"Today's deals\"]";
+  
   private get titleTodayDeals() {
     return this.page.locator("//h2[text()=\"Today's deals\"]");
   }
 
   async goToTodayDealsPage() {
-    await this.page.click(this.todayDealsLink);
+    await this.todayDealsLink.click();
     await expect(this.titleTodayDeals).toBeVisible();
   }
 

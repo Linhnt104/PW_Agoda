@@ -3,23 +3,22 @@ import { TrainsTab } from './tabs/TrainsTab';
 
 export class TransportMenu {
   readonly page: Page;
-
-  private get menu() {
-    return this.page.locator("//span[text('Transport']");
-  }
-
-  private trainsOption = "//span[text('Trains']";
-
+  private trainsOption: Locator;
   constructor(page: Page) {
     this.page = page;
+    this.trainsOption = page.locator("//span[text()='Trains']");
+  }
+
+  private get menu() {
+    return this.page.locator("//span[text()='Transport']");
   }
 
   async open() {
     await this.menu.hover();
   }
 
-  async select(option: TransportOption) {
-    await this.page.click(this.trainsOption);
+  async select() {
+    await this.trainsOption.click();
   }
 }
 

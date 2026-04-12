@@ -2,25 +2,28 @@ import {test, Page, expect, Locator} from '@playwright/test';
 
 export default class ActivitiesPage{
     readonly page: Page;
-    private activitiesTab = "//h6[text()='Activities']";
-    private activitySeachbox = "//input[@placeholder='Search cities or things to do']";
-    private selectActivity = "(//ul[@aria-label='Search cities or things to do']//li)[1]";
-    private searchBtn = "//button//span[text()='SEARCH']";
-    
+    private activitiesTab: Locator;
+    private activitySeachbox: Locator;
+    private selectActivity: Locator;
+    private searchBtn: Locator;
     constructor(page: Page){
-        this.page = page;     
-    }
+        this.page = page; 
+        this.activitiesTab = page.locator("//h6[text()='Activities']");
+        this.activitySeachbox = page.locator("//input[@placeholder='Search cities or things to do']");
+        this.selectActivity = page.locator("(//ul[@aria-label='Search cities or things to do']//li)[1]");
+        this.searchBtn = page.locator("//button//span[text()='SEARCH']");
+    }    
 
     private get activitiesSearchPage(): Locator {
         return this.page.locator("//div[@data-testid='activities-search-page']");
     }
 
     async searchActivities(): Promise<void>{
-        await this.page.click(this.activitiesTab);
-        await this.page.click(this.activitySeachbox);
-        await this.page.click(this.selectActivity);
-        await this.page.click(this.searchBtn);
-        await expect(this.activitiesSearchPage.isVisible);
+        await this.activitiesTab.click();
+        await this.activitySeachbox.click();
+        await this.selectActivity.click();
+        await this.searchBtn.click();
+        await expect(this.activitiesSearchPage).toBeVisible();
     }
 
 }
